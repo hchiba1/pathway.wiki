@@ -1,7 +1,28 @@
-Welcome to the pathway wiki!
+### 各パスウェイのメンバーの取得
+`pathway.txt`にもメンバーが列挙されているが、Pathwayが文字列で表されていて、IDになっていない。
+
+IDを知るために、`pathlist.txt`を見に行っても、これが不完全でIDが分からないことがある。
+
+結局、タンパク質のリストは、SPARQLで取るのが良い。
+
+`list.rq`
+```sparql
+PREFIX up: <http://purl.uniprot.org/core/>
+
+SELECT ?pathway ?uniprot
+WHERE {
+  ?uniprot a up:Protein ;
+    up:reviewed true ;
+    up:annotation [
+        a up:Pathway_Annotation ;
+        rdfs:seeAlso ?pathway
+    ] .
+}
+```
+これで、パスウェイのIDと、そのメンバーが得られる。
 
 
-
+### アミノ酸配列の取得
 https://www.uniprot.org/uniprot/Q04944.fasta
 にアクセスすると、アミノ酸配列をFASTA形式で得ることができる。
 ちなみにURL
